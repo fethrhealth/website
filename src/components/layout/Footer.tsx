@@ -98,6 +98,7 @@ const COLUMNS: FooterColumn[] = [
     title: 'Resources',
     links: [
       { label: 'Blog',         href: '/blog' },
+      { label: 'Migrate from Iguana', href: '/iguana-migration' },
       // { label: 'Help Center',  href: '/help',                 disabled: true },
       /* { label: 'Developers',   href: '/platform/developers' }, */
     ],
