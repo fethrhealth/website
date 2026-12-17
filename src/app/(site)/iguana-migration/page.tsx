@@ -20,7 +20,8 @@ export const metadata: Metadata = {
   // Indexed only on the production site. Vercel staging and previews stay out of search.
   robots: process.env.VERCEL_ENV === 'production' ? { index: true, follow: true } : { index: false, follow: false },
   alternates: { canonical: '/iguana-migration' },
-  openGraph: { title: hero.title, description: hero.description, url: '/iguana-migration', type: 'website' },
+  openGraph: { title: hero.social.title, description: hero.social.description, url: '/iguana-migration', type: 'website', siteName: 'Fethr Health' },
+  twitter: { card: 'summary_large_image', title: hero.social.title, description: hero.social.description },
 }
 
 const FAQ_LD = {
@@ -42,10 +43,9 @@ export default function IguanaMigrationPage(): React.ReactElement {
               <header>
                 <h1 className="text-heading-responsive-lg lg:!text-[3rem] lg:!leading-[3.25rem]">{hero.first} <span className="text-fg-link">{hero.accent}</span></h1>
                 <p className="mt-6 text-xl leading-snug text-secondary-foreground">{hero.hook}</p>
-                <p className="mt-4 text-base leading-relaxed text-fg-secondary">{hero.body}</p>
-                <div className="mt-8 flex items-center gap-x-4">
-                  <a id="hero-cta" data-cta="hero" href={BOOK_DEMO_HREF} style={{ color: '#fff' }} className={`shrink-0 !px-4 ${BUTTON}`}>{DEMO.short}</a>
-                  <a href={hero.secondary.href} className={`rounded text-[15px] font-medium leading-snug text-secondary-foreground underline decoration-[#c5cad3] underline-offset-4 hover:decoration-current ${FOCUS}`}>{hero.secondary.label}</a>
+                <p className="mt-4 text-base leading-relaxed text-fg-secondary">{hero.body}<a href={hero.bodyLink.href} className={`rounded font-medium text-secondary-foreground underline decoration-[#c5cad3] underline-offset-4 hover:decoration-current ${FOCUS}`}>{hero.bodyLink.label}</a>{hero.bodyEnd}</p>
+                <div className="mt-8">
+                  <a id="hero-cta" data-cta="hero" href={BOOK_DEMO_HREF} style={{ color: '#fff' }} className={BUTTON}>{DEMO.short}</a>
                 </div>
               </header>
               <div className="min-w-0"><HeroTeaser /></div>

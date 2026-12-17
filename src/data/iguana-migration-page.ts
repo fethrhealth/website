@@ -100,7 +100,7 @@ export const SCRIPT = [
 
 export const beyond = {
   "heading": "Your interfaces are just the beginning.",
-  "lead": "Tell Fethr your goal. Its AI helps turn it into a workflow your engineers can inspect, refine, test and approve.",
+  "lead": "The same platform you use to connect your systems can help you automate the processes that span them. Describe what you want to accomplish, and Fethr’s AI helps you build the workflow.",
   "map": [
     [
       {
@@ -459,17 +459,22 @@ export const form = {
 }
 
 export const hero = {
-  "title": "Migrate from Iguana | HL7 and FHIR interface engine | Fethr Health",
-  "description": "Fethr is an HL7 and FHIR interface engine and healthcare automation platform. Start with your existing Lua scripts and build workflows your engineers can review, test and control.",
+  "title": "Migrate from Iguana | HL7 & FHIR Interface Engine | Fethr",
+  "description": "Migrate from Iguana to Fethr's HL7 and FHIR interface engine and automation platform. Build from your existing Lua scripts with AI-assisted tools.",
   "first": "Migrate from Iguana",
   "accent": "without losing what works.",
   "hook": "Your Lua scripts hold years of partner-specific rules and edge cases. Moving to a new engine shouldn’t mean rediscovering them one failed message at a time.",
-  "body": "Fethr is an HL7 and FHIR interface engine and healthcare automation platform that runs in your environment. Its AI interprets your existing Lua scripts, asks about anything that’s missing, and helps you build and test new workflows. Your engineers review, refine and validate them before they go live.",
-  "secondary": {
-    "href": "#beyond",
-    "label": "Explore what’s possible beyond integration"
+  "body": "Fethr is an HL7 and FHIR interface engine and healthcare automation platform that runs in your environment. Its AI helps turn your existing Lua scripts into workflows your engineers can review, refine and test before going live. And once your systems are connected, explore ",
+  "from": "Your Lua script",
+  "bodyLink": {
+    "label": "what else Fethr can automate",
+    "href": "#beyond"
   },
-  "from": "Your Lua script"
+  "bodyEnd": ".",
+  "social": {
+    "title": "Migrate from Iguana without losing what works.",
+    "description": "Start with your existing Lua scripts. Build workflows your engineers can review, test and control, then explore what else Fethr can automate."
+  }
 }
 
 export const lua = {
