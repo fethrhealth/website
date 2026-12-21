@@ -38,7 +38,7 @@ export default function IguanaMigrationPage(): React.ReactElement {
       <CtaTracking />
       <section className="border-b border-subtle-stroke">
         <div className="container">
-          <div className="grid grid-cols-12 gap-x-6 pb-14 pt-12 lg:pb-16 lg:pt-14">
+          <div className="grid grid-cols-12 gap-x-6 pb-16 pt-16 lg:pb-24 lg:pt-24">
             <div className="col-span-12 grid min-w-0 items-center gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:col-start-2 xl:col-end-12 xl:gap-x-14">
               <header>
                 <h1 className="text-heading-responsive-lg lg:!text-[3rem] lg:!leading-[3.25rem]">{hero.first} <span className="text-fg-link">{hero.accent}</span></h1>

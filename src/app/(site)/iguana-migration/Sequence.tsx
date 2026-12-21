@@ -105,7 +105,7 @@ function Pinned({ id, heading, lead, steps, note, seconds, stage }: Props): Reac
       if (!region.current || isFolded.current || Date.now() < locked.current) return
       const [top, length] = span()
       if (window.scrollY < top - window.innerHeight * 0.45) return
-      setNow(Math.min(n - 1, Math.max(0, Math.floor(((window.scrollY - top) / length) * n))))
+      setNow(Math.min(n - 1, Math.max(0, Math.floor(((window.scrollY - top) / length) * (n + 0.5)))))
     }
     // A real scroll always wins over a jump that is still travelling.
     const release = (): void => { locked.current = 0 }
@@ -151,7 +151,7 @@ function Pinned({ id, heading, lead, steps, note, seconds, stage }: Props): Reac
     locked.current = Date.now() + 900
     setNow(i)
     setTake((v) => v + 1)
-    window.scrollTo({ top: top + (length * (i + 0.5)) / n, behavior: 'smooth' })
+    window.scrollTo({ top: top + (length * (i + 0.5)) / (n + 0.5), behavior: 'smooth' })
   }
   return (
     <div ref={region} id={id} data-folded={folded} className={`${css.region} scroll-mt-[72px]`} style={{ '--n': n } as React.CSSProperties}>
