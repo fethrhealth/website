@@ -479,7 +479,7 @@ export const hero = {
 
 export const lua = {
   "heading": "Your Lua scripts are the starting point.",
-  "lead": "You’ve already written the logic. Give Fethr your existing Lua scripts, shared modules and sample messages to help rebuild your interfaces.",
+  "lead": "You’ve already written the logic. Give Fethr your existing Lua scripts, shared modules and sample messages to rebuild your interfaces.",
   "steps": [
     {
       "title": "Provide your Lua",
