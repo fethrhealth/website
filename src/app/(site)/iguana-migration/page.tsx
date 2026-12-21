@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { InnerSection, PROSE } from '@/components/inner/InnerSection'
 import { FaqList } from '@/components/inner/Blocks'
-import { BOOK_DEMO_HREF } from '@/data/booking'
 import { timeline } from '@/data/iguana-migration-page'
 import { beyond, closing, control, DEMO, faq, hero, lua } from '@/data/iguana-migration-page'
 import { FOCUS } from './parts'
@@ -45,7 +44,7 @@ export default function IguanaMigrationPage(): React.ReactElement {
                 <p className="mt-6 text-xl leading-snug text-secondary-foreground">{hero.hook}</p>
                 <p className="mt-4 text-base leading-relaxed text-fg-secondary">{hero.body}<a href={hero.bodyLink.href} className={`rounded font-medium text-secondary-foreground underline decoration-[#c5cad3] underline-offset-4 hover:decoration-current ${FOCUS}`}>{hero.bodyLink.label}</a>{hero.bodyEnd}</p>
                 <div className="mt-8">
-                  <a id="hero-cta" data-cta="hero" href={BOOK_DEMO_HREF} style={{ color: '#fff' }} className={BUTTON}>{DEMO.short}</a>
+                  <a id="hero-cta" data-cta="hero" href="#demo" style={{ color: '#fff' }} className={BUTTON}>{DEMO.short}</a>
                 </div>
               </header>
               <div className="min-w-0"><HeroTeaser /></div>
@@ -81,14 +80,13 @@ export default function IguanaMigrationPage(): React.ReactElement {
                 <h2 className="text-balance text-heading-responsive-lg">{closing.heading} <span className="text-fg-link">{closing.accent}</span></h2>
                 <p className="mt-6 max-w-[36rem] text-xl leading-snug text-secondary-foreground lg:text-2xl lg:leading-snug">{closing.lead}</p>
                 <p className="mt-4 max-w-[38rem] text-lg leading-relaxed text-fg-secondary">{closing.body}</p>
-                <a data-cta="closing" href={BOOK_DEMO_HREF} style={{ color: '#fff' }} className={`mt-8 ${BUTTON}`}>{DEMO.long}</a>
               </div>
               <ContactForm />
             </div>
           </div>
         </div>
       </section>
-      <StickyCta text={closing.sticky} label={DEMO.short} href={BOOK_DEMO_HREF} startId="hero-cta" endId="demo" />
+      <StickyCta text={closing.sticky} label={DEMO.short} href="#demo" startId="hero-cta" endId="demo" />
     </>
   )
 }
