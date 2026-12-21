@@ -324,7 +324,7 @@ export default function TrialSection({
                     {customCta ?? (
                       <TalkToSalesDialog
                         source={source}
-                        label="Talk to Sales"
+                        label="Get in touch"
                         className={cn(BTN_BASE, 'button-primary max-md:hidden')}
                       />
                     )}

@@ -146,7 +146,7 @@ function SuccessState() {
 export function TalkToSalesDialog({
   className,
   source,
-  label = 'Talk to sales',
+  label = 'Get in touch',
 }: {
   className?: string
   source?: string

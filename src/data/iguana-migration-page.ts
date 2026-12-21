@@ -316,7 +316,7 @@ export const closing = {
   "accent": "that does more.",
   "lead": "A short demo can change the way you think about your interface engine.",
   "body": "We’ll show you how Fethr works, talk through your move from Iguana and explore what else you could build with it.",
-  "sticky": "Spend 15 minutes with us. See what Fethr can do."
+  "sticky": "Spend a moment with us. See what Fethr can do."
 }
 
 export const concepts = [
@@ -422,7 +422,7 @@ export const faq = {
 export const form = {
   "heading": "Prefer to get in touch first?",
   "body": "Tell us a little about your Iguana environment and we’ll follow up.",
-  "channels": "Approximate number of Iguana channels (optional)",
+  "channels": "Rough number of Iguana channels",
   "options": [
     {
       "value": "1–10",
@@ -446,7 +446,7 @@ export const form = {
   "errors": {
     "firstName": "Enter your first name.",
     "lastName": "Enter your last name.",
-    "email": "Enter a valid work email.",
+    "email": "Enter a valid email address.",
     "organization": "Enter your organization."
   },
   "done": {

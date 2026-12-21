@@ -9,10 +9,10 @@ import { Select } from './Select'
 const FIELD = 'block w-full rounded-[10px] border bg-[#fff] px-[13px] py-[10px] text-base text-secondary-foreground outline-none transition-shadow focus:ring-[3px] focus:ring-blue-300'
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/ // same check as src/app/api/talk-to-sales
 const FIELDS = [
-  { id: 'firstName', label: 'First name', type: 'text', auto: 'given-name' },
-  { id: 'lastName', label: 'Last name', type: 'text', auto: 'family-name' },
-  { id: 'email', label: 'Work email', type: 'email', auto: 'email' },
-  { id: 'organization', label: 'Organization', type: 'text', auto: 'organization' },
+  { id: 'firstName', label: 'First name', type: 'text', auto: 'given-name', required: true },
+  { id: 'lastName', label: 'Last name', type: 'text', auto: 'family-name', required: true },
+  { id: 'email', label: 'Email', type: 'email', auto: 'email', required: true },
+  { id: 'organization', label: 'Organization', type: 'text', auto: 'organization', required: false },
 ] as const
 type Id = (typeof FIELDS)[number]['id']
 
@@ -32,7 +32,7 @@ export function ContactForm(): React.ReactElement {
     const data = new FormData(e.currentTarget)
     const value = (id: Id): string => String(data.get(id) ?? '').trim()
     const next: Partial<Record<Id, string>> = {}
-    for (const f of FIELDS) if (!value(f.id) || (f.id === 'email' && !EMAIL.test(value('email')))) next[f.id] = form.errors[f.id]
+    for (const f of FIELDS) if ((f.required && !value(f.id)) || (f.id === 'email' && value('email') && !EMAIL.test(value('email')))) next[f.id] = form.errors[f.id]
     setErrors(next)
     const first = FIELDS.find((f) => next[f.id])
     if (first) { e.currentTarget.querySelector<HTMLInputElement>(`[name=${first.id}]`)?.focus(); return }
@@ -43,7 +43,7 @@ export function ContactForm(): React.ReactElement {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           firstName: value('firstName'), lastName: value('lastName'), companyEmail: value('email'),
-          details: `Organization: ${value('organization')}\nIguana channels: ${channels || 'not given'}`,
+          details: `Organization: ${value('organization') || 'not given'}\nIguana channels: ${channels || 'not given'}`,
           source: 'iguana-migration', ...trapFields(),
         }),
       })
@@ -71,8 +71,8 @@ export function ContactForm(): React.ReactElement {
         <div className="grid gap-4 sm:grid-cols-2">
           {FIELDS.map((f) => (
             <div key={f.id} className={f.id.endsWith('Name') ? '' : 'sm:col-span-2'}>
-              <label htmlFor={`iguana-${f.id}`} className="mb-1.5 block text-sm font-medium text-secondary-foreground">{f.label}</label>
-              <input id={`iguana-${f.id}`} name={f.id} type={f.type} autoComplete={f.auto} aria-invalid={Boolean(errors[f.id])} aria-describedby={errors[f.id] ? `iguana-${f.id}-error` : undefined}
+              <label htmlFor={`iguana-${f.id}`} className="mb-1.5 block text-sm font-medium text-secondary-foreground">{f.label}{f.required && <span aria-hidden className="text-[#B42318]">*</span>}</label>
+              <input id={`iguana-${f.id}`} name={f.id} aria-required={f.required} type={f.type} autoComplete={f.auto} aria-invalid={Boolean(errors[f.id])} aria-describedby={errors[f.id] ? `iguana-${f.id}-error` : undefined}
                 className={`${FIELD} ${errors[f.id] ? 'border-[#D92D20]' : 'border-[#CDD2DA]'}`} />
               {errors[f.id] && <p id={`iguana-${f.id}-error`} className="mt-1.5 text-sm text-[#B42318]">{errors[f.id]}</p>}
             </div>
