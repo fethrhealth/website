@@ -16,7 +16,9 @@
   .list li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 3rem; align-items: center; }
 }
 
-.region { height: calc(100vh - 72px + var(--n) * 54vh); }
+/* Each step holds the page for --hold of scrolling; the last step gets an extra half hold so it doesn't leave as soon as it appears. */
+.region { --hold: 25vh; height: calc(100vh - 72px + (var(--n) + 0.5) * var(--hold)); }
+.section[data-flip='true'] .region { --hold: 42vh; }
 .region[data-folded='true'] { height: calc(100vh - 72px); }
 .pin { position: sticky; top: 72px; height: calc(100vh - 136px); display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); column-gap: 2.75rem; align-items: center; }
 .section[data-flip='true'] .pin { grid-template-columns: minmax(0, 66fr) minmax(0, 34fr); }

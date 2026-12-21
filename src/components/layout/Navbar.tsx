@@ -381,7 +381,7 @@ export function Navbar() {
               </Link> */}
               <TalkToSalesDialog
                 source="navbar"
-                label="Start for free"
+                label="Book a demo"
                 className={cn(
                   'relative inline-flex cursor-pointer items-center justify-center',
                   'text-nowrap h-9 gap-x-1.5 rounded-[10px] px-3 text-sm',
